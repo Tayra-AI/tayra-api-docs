@@ -82,6 +82,7 @@ Authorization: <api_key>
 { 
   "title":       "Follow-up",
   "locale":      "en",
+  "department":  "Main building",
 
   "template_id": "wf903-..." 
 }
@@ -106,6 +107,7 @@ Authorization: <api_key>
 | `title` | Optional. Shown in the view header so the clinician can confirm the encounter. **No patient identifiers.** |
 | `locale` | **Required.** Transcription and interface language. Two-letter ISO 639-1 code: `en`, `uk`, `pl`, `fr`, `lv`. |
 | `doctor_id` | Optional. The `id` of the doctor for this encounter: the one you set at [registration](doctors.md), or the one we generated (unknown doctor → `404`). Create via [`POST /doctors`](https://api.tayra.health/docs#/default/create_doctor_doctors_post). |
+| `department` | Optional. Where the encounter takes place: the building, branch or site of the clinic, as you name it in your MIS (e.g. `"Main building"`, `"Branch on New York St."`). Free text, 1–255 characters after trimming whitespace; empty or longer → `422`. Stored with the visit for your reporting; it does not affect the note. |
 | `patient_metadata` | Optional. Object with the patient's `age` (integer, 0–150) and `gender` (single-line string, up to 32 characters). Used as context to improve the accuracy of the note, e.g. grammatical gender and age-appropriate wording. Both fields are optional. **Send only these values, no names or other patient identifiers.** |
 
 

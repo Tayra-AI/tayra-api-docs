@@ -108,7 +108,8 @@ Authorization: <api_key>
 {
   "template_id":   "wf903-...",
   "recording_id":  "9a3b1c2d-...",
-  "doctor_id":     "d4c8b1a2-..."
+  "doctor_id":     "d4c8b1a2-...",
+  "department":    "Main building"
 }
 ```
 
@@ -121,6 +122,7 @@ Authorization: <api_key>
 | `lang_code` | **Required when using inline `template`.** Transcription and note language. Two-letter ISO 639-1 code: `en`, `uk`, `pl`, `fr`, `lv`. Ignored when using `template_id` (language comes from the stored template). |
 | `recording_id` | **Required.** UUID returned from the presigned URL step. |
 | `doctor_id` | Optional. The `id` of the doctor for this encounter: the one you set at [registration](doctors.md), or the one we generated. Create via [`POST /doctors`](https://api.tayra.health/docs#/default/create_doctor_doctors_post). |
+| `department` | Optional. Where the encounter takes place: the building, branch or site of the clinic, as you name it in your MIS (e.g. `"Main building"`, `"Branch on New York St."`). Free text, 1–255 characters after trimming whitespace; empty or longer → `422`. Stored with the visit for your reporting; it does not affect the note. |
 
 **201 Created**
 
@@ -141,6 +143,7 @@ Authorization: <api_key>
     "first_name": "Jane",
     "patronymic": null
   },
+  "department": "Main building",
   "content": {
     "symptoms":  ["headache", "fatigue"],
     "diagnosis": "Tension-type headache"
@@ -156,6 +159,7 @@ Authorization: <api_key>
 | `template` | Template used. Omitted when an inline `template` was provided. |
 | `recording` | Recording metadata. `duration_seconds` is the audio duration in seconds. |
 | `doctor` | Doctor associated with the visit. |
+| `department` | The `department` sent in the request. Omitted when none was sent. |
 | `content` | Structured note matching the template schema. |
 | `selected_templates` | List of sub-template titles when the template uses a selector. Omitted otherwise. |
 
